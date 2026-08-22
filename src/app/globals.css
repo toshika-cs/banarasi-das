@@ -12,6 +12,8 @@
   --color-ink-900: #17222f;
   --color-ink-800: #1c2b3c;
   --color-ink-750: #2f3b47;
+  --color-ink-740: #3a4450; /* category label */
+  --color-ink-730: #3b4450; /* product name */
   --color-ink-700: #22303f;
   --color-ink-600: #2c3644;
   --color-ink-500: #323a45;
@@ -31,6 +33,7 @@
   --color-sand-25: #fdfaf3;
   --color-sand-50: #fcfaf3;
   --color-sand-100: #f6f1e7;
+  --color-sand-150: #efe8dc; /* category circle ground */
   --color-sand-200: #ece5d8;
   --color-sand-300: #e9e0d2;
   --color-sand-400: #d3c7b4;
@@ -70,7 +73,7 @@
   /* -- Layout -- */
   --spacing-gutter: 3.125rem;
   --container-site: 1280px;
-  --container-content: 1180px;
+  --container-content: 1132px;
 }
 
 @theme inline {
@@ -129,5 +132,14 @@
     width: 100%;
     max-width: var(--container-site);
     padding-inline: 2.125rem;
+  }
+
+  /*
+   * The homepage content column (Figma 699:3052 › children) is 1132 wide,
+   * centred in the 1280 canvas.
+   */
+  .content-container {
+    margin-inline: auto;
+    width: var(--container-content);
   }
 }

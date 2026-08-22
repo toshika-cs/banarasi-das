@@ -3,7 +3,6 @@ import Link from "next/link";
 
 import { AccountIcon, BagIcon, SearchIcon } from "@/components/ui/icons";
 import { mainNav, site } from "@/lib/site";
-import { cn } from "@/lib/utils";
 
 /**
  * Figma node 699:2987 — 1280 x 57 nav.
@@ -32,17 +31,16 @@ export function SiteHeader() {
           <ul className="flex items-center gap-[30px]">
             {mainNav.map((item) => (
               <li key={item.href}>
+                {/*
+                  -mr cancels the trailing letter-spacing CSS adds after the
+                  last glyph, which Figma's text measurements exclude.
+
+                  The muted gold on JOURNAL in the design is the hover state,
+                  not a per-item style, so every item shares one treatment.
+                */}
                 <Link
                   href={item.href}
-                  className={cn(
-                    // -mr cancels the trailing letter-spacing CSS adds after the
-                    // last glyph, which Figma's text measurements exclude.
-                    "-mr-[1.43px] text-[11px] tracking-[1.43px] whitespace-nowrap uppercase transition-colors",
-                    // JOURNAL is set in muted gold in the design.
-                    item.label === "Journal"
-                      ? "text-gold-300 hover:text-gold-500"
-                      : "text-ink-750 hover:text-gold-500",
-                  )}
+                  className="-mr-[1.43px] text-[11px] tracking-[1.43px] whitespace-nowrap text-ink-750 uppercase transition-colors hover:text-gold-300"
                 >
                   {item.label}
                 </Link>
